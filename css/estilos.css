@@ -1,3 +1,4 @@
+/* ---------- Base ---------- */
 *,
 *::before,
 *::after {
@@ -7,10 +8,14 @@
 :root {
     --texto: #1a1a1a;
     --fondo: #f4f7fb;
-    --principal: #1f4e79;
+    --principal: #1f4e79;      /* contraste 8:1 con blanco */
     --borde: #5b6b7c;
     --error: #b3261e;
     --ok: #1e7a3a;
+}
+
+html {
+    scroll-padding-bottom: 6rem; /* el foco no queda tapado por la barra fija */
 }
 
 body {
@@ -25,6 +30,7 @@ body {
     min-height: 100dvh;
 }
 
+/* ---------- Estructura ---------- */
 .cabecera {
     background: var(--principal);
     color: #ffffff;
@@ -57,6 +63,7 @@ body {
     margin-top: 0;
 }
 
+/* ---------- Formulario ---------- */
 form {
     display: flex;
     flex-direction: column;
@@ -96,16 +103,17 @@ textarea {
     resize: vertical;
 }
 
+/* Foco visible */
 :focus-visible {
     outline: 3px solid #ffbf47;
     outline-offset: 2px;
 }
 
+/* Grupos de radios: cada opción es un bloque entero clicable */
 fieldset {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    gap: 0.25rem 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
     margin: 0;
     padding: 0.75rem 1rem 1rem;
     border: 2px solid var(--borde);
@@ -117,30 +125,73 @@ legend {
     font-weight: bold;
 }
 
-fieldset input[type="radio"] {
-    width: 1.35rem;
-    height: 1.35rem;
-    margin: 0;
-    accent-color: var(--principal);
+.opcion {
+    flex: 1 1 8rem;
+    display: flex;
+    align-items: center;
+    border: 2px solid #c9d3df;
+    border-radius: 0.5rem;
+    background: #ffffff;
 }
 
-fieldset label {
+.opcion:hover {
+    border-color: var(--principal);
+}
+
+.opcion:has(input:checked) {
+    border-color: var(--principal);
+    background: #e3edf7;
+}
+
+.opcion input[type="radio"] {
+    width: 1.35rem;
+    height: 1.35rem;
+    margin: 0 0 0 0.75rem;
+    accent-color: var(--principal);
+    cursor: pointer;
+}
+
+.opcion label {
+    flex: 1;
+    padding: 0.8rem 0.75rem;   /* todo el bloque responde al clic */
     font-weight: normal;
-    padding: 0.5rem 0;
     cursor: pointer;
 }
 
 fieldset .error {
-    grid-column: 1 / -1;
+    flex-basis: 100%;
 }
 
+/* Filas de dos campos (en móvil, apiladas) */
+.fila {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.ayuda {
+    margin: 0;
+    color: #555555;
+    font-size: 0.85rem;
+}
+
+select,
+input[type="date"] {
+    cursor: pointer;
+}
+
+/* ---------- Botones ---------- */
 .botones {
     display: flex;
-    flex-direction: column;
     gap: 0.75rem;
+    position: sticky;          /* Enviar siempre a la vista */
+    bottom: 0;
+    padding: 0.75rem 0;
+    background: #ffffff;
+    border-top: 1px solid #c9d3df;
 }
 
 .boton {
+    flex: 1;
     min-height: 2.75rem;
     padding: 0.7em 1.4em;
     font: inherit;
@@ -150,6 +201,10 @@ fieldset .error {
     border: 2px solid var(--principal);
     border-radius: 0.5rem;
     cursor: pointer;
+}
+
+.boton:not(.boton--secundario) {
+    flex: 2;
 }
 
 .boton:hover {
@@ -165,6 +220,7 @@ fieldset .error {
     background: #e3e9f1;
 }
 
+/* ---------- Clases que usa formulario.js ---------- */
 [hidden] { display: none !important; }
 
 .error {
@@ -209,16 +265,21 @@ fieldset .error {
     font-weight: bold;
 }
 
+/* ---------- Escritorio ---------- */
 @media (width >= 600px) {
     .cabecera {
         padding-inline: 2rem;
+    }
+
+    .contenido {
+        width: min(100% - 4rem, 46rem);
     }
 
     form {
         padding: 2rem;
     }
 
-    .botones {
-        flex-direction: row;
+    .fila {
+        grid-template-columns: 1fr 1fr;
     }
 }
