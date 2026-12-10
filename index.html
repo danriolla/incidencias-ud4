@@ -7,14 +7,9 @@
     <link rel="stylesheet" href="css/estilos.css">
     <script src="js/formulario.js" defer></script>
 
-    <script type="text/javascript">
-        (function(c,l,a,r,i,t,y){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        })(window, document, "clarity", "script", "zqs0xkgncx");
-    </script>
-    
+    <!-- 1) PEGA AQUÍ TU CÓDIGO DE CLARITY (justo antes de </head>) -->
+    <!-- 2) Etiqueta para separar las rondas en Clarity (déjala así en la 2ª ronda) -->
+    <script>window.clarity && window.clarity("set", "ronda", "2");</script>
 </head>
 <body>
     <header class="cabecera">
@@ -27,67 +22,87 @@
 
         <form id="form-incidencia" action="#" method="post">
 
-            <div class="campo">
-                <label for="nombre">Nombre y apellidos *</label>
-                <input type="text" id="nombre" name="nombre" autocomplete="off" required>
+            <div class="fila">
+                <div class="campo">
+                    <label for="nombre">Nombre y apellidos *</label>
+                    <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+                </div>
+                <div class="campo">
+                    <label for="email">Correo electrónico *</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
+                </div>
             </div>
 
-            <div class="campo">
-                <label for="email">Correo electrónico *</label>
-                <input type="email" id="email" name="email" autocomplete="off" required>
-            </div>
-
-            <div class="campo">
-                <label for="ubicacion">Ubicación (aula o espacio) *</label>
-                <select id="ubicacion" name="ubicacion" required>
-                    <option value="">Elige un aula o espacio…</option>
-                    <option value="aula-2-14">Aula 2.14</option>
-                    <option value="aula-informatica">Aula de informática</option>
-                    <option value="aula-1-03">Aula 1.03</option>
-                    <option value="taller">Taller</option>
-                    <option value="biblioteca">Biblioteca</option>
-                    <option value="sala-profesores">Sala de profesores</option>
-                    <option value="otro">Otro espacio</option>
-                </select>
+            <div class="fila">
+                <div class="campo">
+                    <label for="ubicacion">Ubicación (aula o espacio) *</label>
+                    <select id="ubicacion" name="ubicacion" required>
+                        <option value="">Elige un aula o espacio…</option>
+                        <option value="aula-2-14">Aula 2.14</option>
+                        <option value="aula-informatica">Aula de informática</option>
+                        <option value="aula-1-03">Aula 1.03</option>
+                        <option value="taller">Taller</option>
+                        <option value="biblioteca">Biblioteca</option>
+                        <option value="sala-profesores">Sala de profesores</option>
+                        <option value="otro">Otro espacio</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="fecha">Fecha en que se detectó *</label>
+                    <input type="date" id="fecha" name="fecha" required>
+                </div>
             </div>
 
             <fieldset>
                 <legend>Tipo de incidencia *</legend>
-                <input type="radio" id="tipo-hardware" name="tipo" value="hardware" required>
-                <label for="tipo-hardware">Hardware</label>
-                <input type="radio" id="tipo-software" name="tipo" value="software">
-                <label for="tipo-software">Software</label>
-                <input type="radio" id="tipo-red" name="tipo" value="red">
-                <label for="tipo-red">Red</label>
-                <input type="radio" id="tipo-mobiliario" name="tipo" value="mobiliario">
-                <label for="tipo-mobiliario">Mobiliario</label>
-                <input type="radio" id="tipo-otro" name="tipo" value="otro">
-                <label for="tipo-otro">Otro</label>
+                <div class="opcion">
+                    <input type="radio" id="tipo-hardware" name="tipo" value="hardware" required>
+                    <label for="tipo-hardware">Hardware</label>
+                </div>
+                <div class="opcion">
+                    <input type="radio" id="tipo-software" name="tipo" value="software">
+                    <label for="tipo-software">Software</label>
+                </div>
+                <div class="opcion">
+                    <input type="radio" id="tipo-red" name="tipo" value="red">
+                    <label for="tipo-red">Red</label>
+                </div>
+                <div class="opcion">
+                    <input type="radio" id="tipo-mobiliario" name="tipo" value="mobiliario">
+                    <label for="tipo-mobiliario">Mobiliario</label>
+                </div>
+                <div class="opcion">
+                    <input type="radio" id="tipo-otro" name="tipo" value="otro">
+                    <label for="tipo-otro">Otro</label>
+                </div>
             </fieldset>
-
-            <div class="campo">
-                <label for="inventario">Nº de inventario del equipo (opcional)</label>
-                <input type="text" id="inventario" name="inventario" autocomplete="off">
-            </div>
 
             <fieldset>
                 <legend>Prioridad *</legend>
-                <input type="radio" id="prio-baja" name="prioridad" value="baja" required>
-                <label for="prio-baja">Baja</label>
-                <input type="radio" id="prio-media" name="prioridad" value="media">
-                <label for="prio-media">Media</label>
-                <input type="radio" id="prio-alta" name="prioridad" value="alta">
-                <label for="prio-alta">Alta</label>
+                <div class="opcion">
+                    <input type="radio" id="prio-baja" name="prioridad" value="baja" required>
+                    <label for="prio-baja">Baja</label>
+                </div>
+                <div class="opcion">
+                    <input type="radio" id="prio-media" name="prioridad" value="media">
+                    <label for="prio-media">Media</label>
+                </div>
+                <div class="opcion">
+                    <input type="radio" id="prio-alta" name="prioridad" value="alta">
+                    <label for="prio-alta">Alta</label>
+                </div>
             </fieldset>
 
             <div class="campo">
-                <label for="fecha">Fecha en que se detectó *</label>
-                <input type="date" id="fecha" name="fecha" required>
+                <label for="descripcion">Descripción (mínimo 20 caracteres) *</label>
+                <textarea id="descripcion" name="descripcion" rows="4" minlength="20" required></textarea>
             </div>
 
             <div class="campo">
-                <label for="descripcion">Descripción (mínimo 20 caracteres) *</label>
-                <textarea id="descripcion" name="descripcion" rows="5" minlength="20" required></textarea>
+                <label for="inventario">Nº de inventario del equipo (opcional)</label>
+                <input type="text" id="inventario" name="inventario" autocomplete="off"
+                       placeholder="Ej.: INV-00123" aria-describedby="inventario-ayuda">
+                <p class="ayuda" id="inventario-ayuda">Es la etiqueta pegada en el equipo. Si no la encuentras, déjalo vacío.</p>
             </div>
 
             <div class="botones">
